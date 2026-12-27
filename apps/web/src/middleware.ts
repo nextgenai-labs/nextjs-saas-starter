@@ -1,10 +1,11 @@
-import { auth } from "@/lib/auth/auth";
+import { NextResponse } from "next/server";
+import { auth } from "@/lib/auth/middleware";
 import { logger } from "@/lib/logger";
 import { getSecurityHeaders } from "@/lib/security/headers";
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico|login|register|forgot-password|reset-password|verify-email|auth/error|$).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|error|login|register|forgot-password|reset-password|verify-email|$).*)",
   ],
 };
 
@@ -15,12 +16,7 @@ export default auth((req) => {
   if (!req.auth && !pathname.startsWith("/auth")) {
     const loginUrl = new URL("/login", req.url);
     loginUrl.searchParams.set("callbackUrl", pathname);
-    const redirect = Response.redirect(loginUrl);
-    const headers = getSecurityHeaders();
-    for (const [key, value] of Object.entries(headers)) {
-      redirect.headers.set(key, value);
-    }
-    return redirect;
+    return NextResponse.redirect(loginUrl, { headers: getSecurityHeaders() });
   }
 
   const duration = performance.now() - start;

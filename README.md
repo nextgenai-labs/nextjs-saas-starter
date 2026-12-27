@@ -4,37 +4,17 @@
 
 Build and launch your subscription SaaS in days, not months. This starter kit eliminates the undifferentiated heavy lifting so you can focus on what makes your product unique.
 
----
-
-## Current Status: Project Foundation
-
-This repository is under active development. The project foundation is in place:
-
-- [x] pnpm workspaces monorepo
-- [x] Turborepo build system
-- [x] TypeScript strict mode (shared tsconfigs)
-- [x] ESLint 9 flat config with TypeScript, React, and Next.js rules
-- [x] Prettier with Tailwind CSS plugin
-- [x] Husky pre-commit hooks with lint-staged
-- [x] Commitlint (conventional commits)
-- [x] Changesets for versioning
-- [x] EditorConfig
-- [x] GitHub Actions CI (lint, typecheck, format, build)
-- [x] Folder structure scaffolded
-
 ## Project Structure
 
 ```
 nextjs-saas-starter/
 ├── apps/
-│   └── web/                    # Next.js application (in progress)
+│   └── web/                    # Next.js application (App Router)
 ├── packages/
 │   ├── config/                 # Shared configurations
 │   │   ├── tsconfig/           # TypeScript config presets
 │   │   └── package.json
-│   ├── types/                  # Shared TypeScript types
-│   ├── ui/                     # Shared UI components (placeholder)
-│   └── utils/                  # Shared utilities (placeholder)
+│   └── ui/                     # Shared UI components (shadcn/ui)
 ├── docs/                       # Product and planning documentation
 ├── scripts/                    # Build and utility scripts
 ├── .github/workflows/          # CI pipeline
@@ -50,12 +30,10 @@ nextjs-saas-starter/
 | Framework       | Next.js 15 (App Router)    |
 | Language        | TypeScript (strict mode)   |
 | Database        | PostgreSQL                 |
-| ORM             | Drizzle ORM                |
+| ORM             | Prisma                     |
 | Auth            | NextAuth v5 (Auth.js)      |
-| Payments        | Stripe                     |
 | Email           | Resend                     |
 | UI              | Tailwind CSS 4 + shadcn/ui |
-| Testing         | Vitest + Playwright        |
 | Package manager | pnpm 9                     |
 | Build system    | Turborepo 2                |
 

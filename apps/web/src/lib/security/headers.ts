@@ -1,5 +1,3 @@
-import type { NextResponse } from "next/server";
-
 type SecurityHeaders = Record<string, string>;
 
 export function getSecurityHeaders(): SecurityHeaders {
@@ -7,7 +5,7 @@ export function getSecurityHeaders(): SecurityHeaders {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
   const cspDirectives = [
     `default-src 'self'`,
-    `script-src 'self' 'unsafe-eval' 'unsafe-inline'${isProduction ? "" : " 'unsafe-eval'"}`,
+    `script-src 'self' 'unsafe-inline'${isProduction ? "" : " 'unsafe-eval'"}`,
     `style-src 'self' 'unsafe-inline'`,
     `img-src 'self' data: blob: avatar.githubusercontent.com *.googleusercontent.com`,
     `font-src 'self'`,
@@ -28,11 +26,4 @@ export function getSecurityHeaders(): SecurityHeaders {
     "Permissions-Policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
     "Content-Security-Policy": cspDirectives.join("; "),
   };
-}
-
-export function applySecurityHeaders(response: NextResponse): void {
-  const headers = getSecurityHeaders();
-  for (const [key, value] of Object.entries(headers)) {
-    response.headers.set(key, value);
-  }
 }

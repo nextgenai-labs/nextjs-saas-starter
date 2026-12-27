@@ -260,8 +260,10 @@ curl https://yourdomain.com/api/health
 ### Metrics
 
 ```bash
-curl https://yourdomain.com/api/metrics
+curl -H "Authorization: Bearer $METRICS_API_KEY" https://yourdomain.com/api/metrics
 ```
+
+Set `METRICS_API_KEY` to secure the endpoint. If unset, the endpoint is publicly accessible.
 
 ### Logging
 

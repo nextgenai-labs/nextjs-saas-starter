@@ -5,7 +5,6 @@ import GitHub from "next-auth/providers/github";
 import Google from "next-auth/providers/google";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { prisma } from "@/lib/db";
-import { verifyPassword } from "./password";
 import { loginSchema } from "./validation";
 
 declare module "next-auth" {
@@ -24,15 +23,15 @@ declare module "next-auth" {
 }
 
 export const { auth, handlers, signIn, signOut } = NextAuth({
+  secret: process.env.AUTH_SECRET,
   adapter: PrismaAdapter(prisma),
   session: {
-    strategy: "database",
+    strategy: "jwt",
     maxAge: 30 * 24 * 60 * 60,
-    updateAge: 24 * 60 * 60,
   },
   pages: {
     signIn: "/login",
-    error: "/auth/error",
+    error: "/error",
   },
   providers: [
     Credentials({
@@ -58,6 +57,7 @@ export const { auth, handlers, signIn, signOut } = NextAuth({
           return null;
         }
 
+        const { verifyPassword } = await import("./password");
         const isValid = await verifyPassword(password, user.password);
 
         if (!isValid) {
@@ -83,10 +83,17 @@ export const { auth, handlers, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
-    session({ session, user }) {
+    jwt({ token, user }) {
+      if (user) {
+        token.id = user.id;
+        token.role = user.role;
+      }
+      return token;
+    },
+    session({ session, token }) {
       if (session.user) {
-        session.user.id = user.id;
-        session.user.role = user.role ?? "MEMBER";
+        session.user.id = token.id as string;
+        session.user.role = (token.role as string) ?? "MEMBER";
       }
       return session;
     },

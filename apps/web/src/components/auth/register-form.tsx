@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
+import { signIn } from "next-auth/react";
 import { registerAction } from "@/lib/auth/actions";
 import { Button, Input, Card, CardHeader, CardTitle, CardContent } from "@nextjs-saas/ui";
 
@@ -61,11 +62,11 @@ export function RegisterForm() {
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <Button variant="outline" asChild>
-            <Link href="/auth/signin/google">Google</Link>
+          <Button variant="outline" onClick={() => signIn("google", { redirectTo: "/" })}>
+            Google
           </Button>
-          <Button variant="outline" asChild>
-            <Link href="/auth/signin/github">GitHub</Link>
+          <Button variant="outline" onClick={() => signIn("github", { redirectTo: "/" })}>
+            GitHub
           </Button>
         </div>
 

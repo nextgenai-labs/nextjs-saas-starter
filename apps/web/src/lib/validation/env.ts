@@ -13,6 +13,7 @@ const envSchema = z.object({
   NEXT_PUBLIC_APP_URL: z.string().url().default("http://localhost:3000"),
   LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).optional().default("info"),
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
+  METRICS_API_KEY: z.string().optional(),
   REDIS_URL: z.string().optional(),
   DATABASE_URL_READ_REPLICA: z.string().optional(),
 });
@@ -43,7 +44,8 @@ export function getEnv(): Env {
 }
 
 export function requireEnv(key: keyof Env): string {
-  const val = process.env[key];
+  const env = getEnv();
+  const val = env[key];
   if (!val) {
     throw new Error(`Required environment variable ${key} is not set`);
   }

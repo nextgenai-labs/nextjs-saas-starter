@@ -62,15 +62,9 @@ importers:
       '@auth/prisma-adapter':
         specifier: ^2.11.3
         version: 2.11.3(@prisma/client@6.6.0(prisma@6.6.0(typescript@5.9.3))(typescript@5.9.3))
-      '@nextjs-saas/types':
-        specifier: workspace:*
-        version: link:../../packages/types
       '@nextjs-saas/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      '@nextjs-saas/utils':
-        specifier: workspace:*
-        version: link:../../packages/utils
       '@prisma/client':
         specifier: ^6.6.0
         version: 6.6.0(prisma@6.6.0(typescript@5.9.3))(typescript@5.9.3)
@@ -137,20 +131,8 @@ importers:
 
   packages/config/tsconfig: {}
 
-  packages/types:
-    devDependencies:
-      '@nextjs-saas/config':
-        specifier: workspace:*
-        version: link:../config
-      typescript:
-        specifier: ^5.5.0
-        version: 5.9.3
-
   packages/ui:
     dependencies:
-      '@nextjs-saas/types':
-        specifier: workspace:*
-        version: link:../types
       '@radix-ui/react-avatar':
         specifier: ^1.1.0
         version: 1.2.6(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -200,15 +182,6 @@ importers:
       '@types/react-dom':
         specifier: ^19.0.0
         version: 19.2.3(@types/react@19.2.17)
-      typescript:
-        specifier: ^5.5.0
-        version: 5.9.3
-
-  packages/utils:
-    devDependencies:
-      '@nextjs-saas/config':
-        specifier: workspace:*
-        version: link:../config
       typescript:
         specifier: ^5.5.0
         version: 5.9.3

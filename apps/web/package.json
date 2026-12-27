@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build",
+    "build": "prisma generate && next build && node scripts/postbuild.mjs",
     "lint": "eslint src/ --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf .next .turbo node_modules",
@@ -16,9 +16,7 @@
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",
-    "@nextjs-saas/types": "workspace:*",
     "@nextjs-saas/ui": "workspace:*",
-    "@nextjs-saas/utils": "workspace:*",
     "@prisma/client": "^6.6.0",
     "bcryptjs": "^2.4.3",
     "lucide-react": "^0.460.0",

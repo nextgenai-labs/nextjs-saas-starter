@@ -56,7 +56,7 @@ export async function loginAction(_prev: unknown, formData: FormData) {
   }
 
   resetAttempts(rateKey);
-  redirect("/dashboard");
+  redirect("/");
 }
 
 export async function registerAction(_prev: unknown, formData: FormData) {

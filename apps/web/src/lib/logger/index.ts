@@ -11,17 +11,17 @@ const LOG_LEVELS: Record<LogLevel, number> = {
   error: 3,
 };
 
-let _currentLevelValue: LogLevel | null = null;
+let _currentLevel: LogLevel | null = null;
 
 function getCurrentLevel(): LogLevel {
-  if (!_currentLevelValue) {
+  if (!_currentLevel) {
     try {
-      _currentLevelValue = getEnv().LOG_LEVEL;
+      _currentLevel = getEnv().LOG_LEVEL;
     } catch {
-      _currentLevelValue = "info";
+      _currentLevel = "info";
     }
   }
-  return _currentLevelValue;
+  return _currentLevel;
 }
 
 function shouldLog(level: LogLevel): boolean {
@@ -66,19 +66,10 @@ function createLogger(defaultMeta?: LogMeta) {
     const mergedMeta = defaultMeta && meta ? { ...defaultMeta, ...meta } : (meta ?? defaultMeta);
     const formatted = formatMessage(level, message, mergedMeta);
 
-    switch (level) {
-      case "debug":
-        console.warn(formatted);
-        break;
-      case "info":
-        console.warn(formatted);
-        break;
-      case "warn":
-        console.warn(formatted);
-        break;
-      case "error":
-        console.error(formatted);
-        break;
+    if (level === "error") {
+      console.error(formatted);
+    } else {
+      console.warn(formatted);
     }
   };
 

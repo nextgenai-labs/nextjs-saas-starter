@@ -168,6 +168,7 @@ export function DataTable<T>({
               <Input
                 className="pl-9"
                 placeholder={searchPlaceholder}
+                aria-label={searchPlaceholder}
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
@@ -208,6 +209,7 @@ export function DataTable<T>({
                     <input
                       type="checkbox"
                       className="h-4 w-4"
+                      aria-label="Select all rows"
                       checked={selected.size === paged.length && paged.length > 0}
                       onChange={toggleSelectAll}
                     />
@@ -320,6 +322,7 @@ export function DataTable<T>({
             <Button
               variant="outline"
               size="sm"
+              aria-label="Previous page"
               disabled={page <= 1}
               onClick={() => setPage(page - 1)}
             >
@@ -329,6 +332,7 @@ export function DataTable<T>({
             <Button
               variant="outline"
               size="sm"
+              aria-label="Next page"
               disabled={page >= totalPages}
               onClick={() => setPage(page + 1)}
             >
